@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { API_URL } from "../api/books";
-import { authHeaders, clearAccessToken, getAccessToken, isLoggedIn, isOwner } from "../api/auth";
+import { authHeaders, clearAccessToken, isLoggedIn, isOwner } from "../api/auth";
 import BookComments from "../components/BookComments";
 import CoverGenerator from "../components/CoverGenerator";
 
@@ -24,14 +24,11 @@ function BookReactionButtons() {
       setReactionError("");
 
       try {
-        const accessToken = localStorage.getItem("accessToken");
         const response = await fetch(
           `${API_URL}/${encodeURIComponent(id)}/reaction`,
           {
             signal: controller.signal,
-            headers: accessToken?.trim()
-              ? { Authorization: `Bearer ${accessToken}` }
-              : {},
+            headers: authHeaders(),
           }
         );
         const data = await response.json().catch(() => null);
@@ -62,7 +59,6 @@ function BookReactionButtons() {
 
   async function handleReaction(type) {
     if (savingRef.current || reactionLoading || !counts) return;
-    const accessToken = getAccessToken();
     if (!isLoggedIn()) {
       loginDialog.current?.showModal();
       return;
@@ -78,7 +74,7 @@ function BookReactionButtons() {
         {
           method: cancel ? "DELETE" : "PUT",
           headers: {
-            Authorization: `Bearer ${accessToken}`,
+            ...authHeaders(),
             ...(!cancel && { "Content-Type": "application/json" }),
           },
           ...(!cancel && {
@@ -88,6 +84,7 @@ function BookReactionButtons() {
       );
 
       if (response.status === 401) {
+        clearAccessToken();
         loginDialog.current?.showModal();
         return;
       }
@@ -247,6 +244,7 @@ export default function BookDetail() {
       timeZone: "Asia/Seoul",
       dateStyle: "medium",
       timeStyle: "short",
+      hour12: false,
     });
   }
 
