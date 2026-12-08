@@ -5,6 +5,7 @@ import BookList from "./pages/BookList";
 import BookDetail from "./pages/BookDetail";
 import BookForm from "./pages/BookForm";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="books/:id" element={<BookDetail />} />
           <Route path="books/:id/edit" element={<BookForm />} />
           <Route path="/auth/login" element={<Login />} />
+          <Route path="/auth/signup" element={<Register />} />
         </Route>
       </Routes>
     </BrowserRouter>

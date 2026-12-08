@@ -102,7 +102,11 @@ export default function Login() {
 							/>
 						</div>
 						<div className="d-flex gap-2 justify-content-end">
-							<button type="button" className="btn btn-outline-secondary">
+							<button
+								type="button"
+								className="btn btn-outline-secondary"
+								onClick={() => navigate("/auth/signup")}
+							>
 								📝 회원가입
 							</button>
 							<button type="submit" className="btn btn-primary" disabled={submitting}>
