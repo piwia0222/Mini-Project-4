@@ -9,6 +9,8 @@ export default function BookComments({ bookId }) {
   const bookPath = `/books/${encodeURIComponent(bookId)}`;
   const endpoint = `${API_URL}/${encodeURIComponent(bookId)}/comments`;
   const [token, setToken] = useState(getAccessToken);
+  const [currentUserId, setCurrentUserId] = useState(null);
+  const [editing, setEditing] = useState(null);
   const [comments, setComments] = useState([]);
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(true);
@@ -51,12 +53,31 @@ export default function BookComments({ bookId }) {
     return () => controller.abort();
   }, [endpoint]);
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    if (!token || submitting) return;
+  useEffect(() => {
+    if (!token) return;
+    const controller = new AbortController();
 
-    const message = content.trim();
-    if (!message || content.length > MAX_LENGTH) {
+    async function loadCurrentUser() {
+      try {
+        const response = await fetch(new URL("/auth/me", API_URL), {
+          headers: authHeaders(),
+          signal: controller.signal,
+        });
+        if (!response.ok) return;
+        const user = await response.json();
+        if (!controller.signal.aborted) setCurrentUserId(user.id);
+      } catch {
+        // The public comment list remains usable if the profile request fails.
+      }
+    }
+
+    loadCurrentUser();
+    return () => controller.abort();
+  }, [token]);
+
+  async function submitMutation(url, method, draft, onSuccess) {
+    if (!token || submitting) return;
+    if (draft !== null && (!draft.trim() || draft.length > MAX_LENGTH)) {
       setSubmitError("댓글을 1~500자로 입력해 주세요.");
       return;
     }
@@ -64,33 +85,62 @@ export default function BookComments({ bookId }) {
     setSubmitting(true);
     setSubmitError("");
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
+      const response = await fetch(url, {
+        method,
         headers: {
-          "Content-Type": "application/json",
+          ...(draft !== null && { "Content-Type": "application/json" }),
           ...authHeaders(),
         },
-        body: JSON.stringify({ content: message }),
+        body: draft === null ? undefined : JSON.stringify({ content: draft.trim() }),
       });
       if (response.status === 401) {
         if (getAccessToken() === token) {
           clearAccessToken();
         }
         setToken(null);
-        throw new Error("댓글을 작성하려면 다시 로그인해 주세요.");
+        setCurrentUserId(null);
+        setEditing(null);
+        throw new Error("댓글을 관리하려면 다시 로그인해 주세요.");
       }
       if (!response.ok) {
         const error = await response.json().catch(() => null);
-        throw new Error(error?.errors?.content || error?.message || "댓글을 등록하지 못했습니다.");
+        throw new Error(error?.errors?.content || error?.message || "댓글 요청을 처리하지 못했습니다.");
       }
-      const saved = await response.json();
-      setComments((current) => [saved, ...current.filter((comment) => comment.id !== saved.id)]);
-      setContent("");
+      onSuccess(method === "DELETE" ? null : await response.json());
     } catch (error) {
-      setSubmitError(error.message || "댓글을 등록하지 못했습니다.");
+      setSubmitError(error.message || "댓글 요청을 처리하지 못했습니다.");
     } finally {
       setSubmitting(false);
     }
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    submitMutation(endpoint, "POST", content, (saved) => {
+      setComments((current) => [saved, ...current.filter((comment) => comment.id !== saved.id)]);
+      setContent("");
+    });
+  }
+
+  function commentUrl(commentId) {
+    return new URL(`/comments/${encodeURIComponent(commentId)}`, API_URL);
+  }
+
+  function handleEdit(event) {
+    event.preventDefault();
+    const { id, content: draft } = editing;
+    submitMutation(commentUrl(id), "PATCH", draft, (updated) => {
+      setComments((current) => current.map((comment) => comment.id === id ? updated : comment));
+      setEditing(null);
+    });
+  }
+
+  function handleDelete(commentId) {
+    if (!window.confirm("이 댓글을 삭제할까요?")) return;
+    submitMutation(commentUrl(commentId), "DELETE", null, () => {
+      setComments((current) => current.filter((comment) => comment.id !== commentId));
+      setEditing(null);
+    });
   }
 
   return (
@@ -145,9 +195,48 @@ export default function BookComments({ bookId }) {
                     </time>
                   )}
                 </div>
-                <p className="mt-1 mb-0" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-                  {comment.content}
-                </p>
+                {token && editing?.id === comment.id ? (
+                  <form onSubmit={handleEdit} className="mt-2">
+                    <label htmlFor="edit-comment-content" className="form-label">댓글 수정 내용</label>
+                    <textarea
+                      id="edit-comment-content"
+                      className="form-control"
+                      rows={3}
+                      value={editing.content}
+                      maxLength={MAX_LENGTH}
+                      onChange={(event) => setEditing({ id: comment.id, content: event.target.value })}
+                      disabled={submitting}
+                      required
+                    />
+                    <div className="d-flex gap-2 mt-2">
+                      <button className="btn btn-primary btn-sm" type="submit" disabled={submitting || !editing.content.trim()}>
+                        수정 저장
+                      </button>
+                      <button className="btn btn-outline-secondary btn-sm" type="button" disabled={submitting} onClick={() => setEditing(null)}>
+                        취소
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <>
+                    <p className="mt-1 mb-0" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                      {comment.content}
+                    </p>
+                    {token && currentUserId === comment.writer.id && (
+                      <div className="d-flex gap-2 mt-2">
+                        <button className="btn btn-outline-primary btn-sm" type="button" disabled={loading || submitting} onClick={() => {
+                          setSubmitError("");
+                          setEditing({ id: comment.id, content: comment.content });
+                        }}>
+                          댓글 수정
+                        </button>
+                        <button className="btn btn-outline-danger btn-sm" type="button" disabled={loading || submitting} onClick={() => handleDelete(comment.id)}>
+                          댓글 삭제
+                        </button>
+                      </div>
+                    )}
+                  </>
+                )}
               </li>
             ))}
           </ul>
