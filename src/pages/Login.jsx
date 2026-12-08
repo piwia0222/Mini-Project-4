@@ -60,7 +60,7 @@ export default function Login() {
 				throw new Error("로그인 응답에 인증 토큰이 없습니다.");
 			}
 
-			setAccessToken(data.accessToken);
+			setAccessToken(data.accessToken, data.nickname);
 			showNotice("✅ 로그인에 성공했습니다.", true);
 		} catch (err) {
 			showNotice("⚠️ 로그인에 실패했습니다.\n" + err.message);
