@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { authHeaders } from "../api/auth";
 import { API_URL } from "../api/books";
 
 const OPENAI_URL = "https://api.openai.com/v1/images/generations";
@@ -52,7 +53,7 @@ export default function CoverGenerator({ book, onGenerated }) {
   async function saveCover(dataUrl) {
     const response = await fetch(`${API_URL}/${encodeURIComponent(book.id)}`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...authHeaders() },
       body: JSON.stringify({ coverImageUrl: dataUrl }),
     });
     if (!response.ok) {
