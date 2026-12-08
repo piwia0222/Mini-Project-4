@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { API_URL } from "../api/books";
-import { authHeaders, clearAccessToken, isLoggedIn } from "../api/auth";
+import { authHeaders, clearAccessToken, isLoggedIn, isOwner } from "../api/auth";
 import BookComments from "../components/BookComments";
 import CoverGenerator from "../components/CoverGenerator";
 
@@ -216,22 +216,26 @@ export default function BookDetail() {
             <h1 className="h2 mb-0">{book.title}</h1>
             <span className="h5 mb-0 me-auto">{book.author}</span>
 
-            <button
-              type="button"
-              className="btn btn-outline-danger btn-sm"
-              onClick={openDeleteDialog}
-              aria-label="도서 삭제"
-            >
-              🗑️ 삭제
-            </button>
+            {isOwner(book.user) && (
+              <>
+                <button
+                  type="button"
+                  className="btn btn-outline-danger btn-sm"
+                  onClick={openDeleteDialog}
+                  aria-label="도서 삭제"
+                >
+                  🗑️ 삭제
+                </button>
 
-            <button
-              type="button"
-              className="btn btn-outline-primary btn-sm"
-              onClick={handleEdit}
-            >
-              ✏️ 수정
-            </button>
+                <button
+                  type="button"
+                  className="btn btn-outline-primary btn-sm"
+                  onClick={handleEdit}
+                >
+                  ✏️ 수정
+                </button>
+              </>
+            )}
           </div>
 
           <div className="card card-outline shadow-sm mt-4">

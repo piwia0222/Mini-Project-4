@@ -18,53 +18,56 @@ export default function Login() {
 	const [notice, setNotice] = useState({ text: "", done: false });
 	const noticeDialog = useRef(null);
 
-	// 아이디/비밀번호 입력 이벤트 핸들러
+	// 이메일/비밀번호 입력 이벤트 핸들러
 	function handleEmailChange(event) {
 		setEmail(event.target.value);
-  }
+	}
 	function handlePasswordChange(event) {
 		setPassword(event.target.value);
-  }
+	}
 
 	function showNotice(text, done = false) {
-    setNotice({ text, done });
-    noticeDialog.current?.showModal();
-  }
+		setNotice({ text, done });
+		noticeDialog.current?.showModal();
+	}
 
-  const handleLogin = async (event) => {
-    event.preventDefault();
+	const handleLogin = async (event) => {
+		event.preventDefault();
 
 		if(!email.trim() || !password.trim()) {
 			showNotice("⚠️ 아이디, 비밀번호를 모두 입력해 주세요.");
 			return;
 		}
-    if (submitting) return;
-    setSubmitting(true);
-    try {
-      const url = new URL("/auth/login", API_URL);
-      const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password }),
-      });
-      if (!response.ok) {
-        const error = await response.json().catch(() => null);
-        throw new Error(error?.message || `로그인 요청 실패 (HTTP ${response.status})`);
-      }
 
-      const data = await response.json();
-      if (typeof data.accessToken !== "string" || !data.accessToken.trim()) {
-        throw new Error("로그인 응답에 인증 토큰이 없습니다.");
-      }
+		if (submitting) return;
 
-      setAccessToken(data.accessToken);
-      showNotice("✅ 로그인에 성공했습니다.", true);
-    } catch (err) {
-      showNotice("⚠️ 로그인에 실패했습니다.\n" + err.message);
-    } finally {
-      setSubmitting(false);
-    }
-  };
+		setSubmitting(true);
+		
+		try {
+			const url = new URL("/auth/login", API_URL);
+			const response = await fetch(url, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ email: email.trim(), password }),
+			});
+			if (!response.ok) {
+				const error = await response.json().catch(() => null);
+				throw new Error(error?.message || `로그인 요청 실패 (HTTP ${response.status})`);
+			}
+
+			const data = await response.json();
+			if (typeof data.accessToken !== "string" || !data.accessToken.trim()) {
+				throw new Error("로그인 응답에 인증 토큰이 없습니다.");
+			}
+
+			setAccessToken(data.accessToken, data.nickname);
+			showNotice("✅ 로그인에 성공했습니다.", true);
+		} catch (err) {
+			showNotice("⚠️ 로그인에 실패했습니다.\n" + err.message);
+		} finally {
+			setSubmitting(false);
+		}
+	};
 
 	return (
 		<div className="col-md-8 col-lg-5 mx-auto">
@@ -99,7 +102,11 @@ export default function Login() {
 							/>
 						</div>
 						<div className="d-flex gap-2 justify-content-end">
-							<button type="button" className="btn btn-outline-secondary">
+							<button
+								type="button"
+								className="btn btn-outline-secondary"
+								onClick={() => navigate("/auth/signup")}
+							>
 								📝 회원가입
 							</button>
 							<button type="submit" className="btn btn-primary" disabled={submitting}>

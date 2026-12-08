@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 
-import { clearAccessToken, isLoggedIn as hasToken } from "../api/auth";
+import { clearAccessToken, getUserName, isLoggedIn as hasToken } from "../api/auth";
 
 export default function Layout() {
   const navigate = useNavigate();
@@ -51,6 +51,11 @@ export default function Layout() {
             <NavLink className="nav-link nav-pill" to="/books/new" end>
               📝<span className="d-none d-sm-inline"> 새 </span>도서 등록
             </NavLink>
+            {isLoggedIn && (
+              <span className="navbar-text d-none d-lg-inline">
+                👤 {getUserName()}님
+              </span>
+            )}
             {isLoggedIn ? (
               <button
                 type="button"
