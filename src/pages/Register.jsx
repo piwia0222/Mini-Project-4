@@ -34,7 +34,7 @@ export default function Register() {
         event.preventDefault();
 
         if(!email.trim() || !password.trim() || !nickname.trim()) {
-			showNotice("⚠️ 회원가입에 필요한 정보를 모두 입력해 주세요.");
+			showNotice("회원가입에 필요한 정보를 모두 입력해 주세요.");
 			return;
 		}
 
@@ -55,13 +55,13 @@ export default function Register() {
 			});
 			if (!response.ok) {
 				const error = await response.json().catch(() => null);
-				throw new Error(error?.message || `⚠️ 회원가입에 실패했습니다.\n(사유: HTTP ${response.status})`);
+				throw new Error(error?.message || `회원가입에 실패했습니다.\n(사유: HTTP ${response.status})`);
 			}
 
 			const data = await response.json();
-			showNotice("✅ 회원가입에 성공했습니다.", true);
+			showNotice("회원가입에 성공했습니다.", true);
 		} catch (err) {
-			showNotice(`⚠️ 회원가입에 실패했습니다.\n(사유: ${err.message}`);
+			showNotice(`회원가입에 실패했습니다.\n(사유: ${err.message}`);
 		} finally {
 			setSubmitting(false);
 		}
@@ -69,9 +69,9 @@ export default function Register() {
 
     return (
         <div className="col-md-8 col-lg-5 mx-auto">
-            <div className="card card-outline shadow-sm">
+            <div className="card card-outline">
                 <div className="card-body p-4">
-                    <h1 className="h3 mb-4">📝 회원가입</h1>
+                    <h1 className="h3 mb-4">회원가입</h1>
                     <p className="mb-4">회원가입에 필요한 정보를 입력하세요</p>
                     <hr />
                     <form onSubmit={handleRegister}>
@@ -114,7 +114,7 @@ export default function Register() {
                         </div>
                         <div className="d-flex gap-2 justify-content-end">
                             <button type="submit" className="btn btn-primary" disabled={submitting}>
-                                {submitting ? "가입 요청 중…" : "📝 회원가입"}
+                                {submitting ? "가입 요청 중…" : "회원가입"}
                             </button>
                         </div>
                     </form>
@@ -128,7 +128,7 @@ export default function Register() {
 				style={{
 					width: 340,
 					maxWidth: "calc(100vw - 32px)",
-					border: "1px solid #7cc8c6",
+					border: "1px solid #e9e9e7",
 				}}
 				onClose={() => {
 					if (notice.done) navigate("/auth/login", { replace: true });

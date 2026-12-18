@@ -120,7 +120,7 @@ function BookReactionButtons() {
         style={{
           width: 300,
           maxWidth: "calc(100vw - 32px)",
-          border: "1px solid #7cc8c6",
+          border: "1px solid #e9e9e7",
         }}
       >
         <p id="reaction-login-title" className="mb-4">
@@ -161,7 +161,7 @@ function BookReactionButtons() {
           disabled={reactionLoading || saving || !counts}
           onClick={() => handleReaction("LIKE")}
         >
-          👍 좋아요 {counts?.likeCount ?? 0}
+          좋아요 {counts?.likeCount ?? 0}
         </button>
         <button
           type="button"
@@ -170,7 +170,7 @@ function BookReactionButtons() {
           disabled={reactionLoading || saving || !counts}
           onClick={() => handleReaction("DISLIKE")}
         >
-          👎 싫어요 {counts?.dislikeCount ?? 0}
+          싫어요 {counts?.dislikeCount ?? 0}
         </button>
       </div>
     </div>
@@ -311,10 +311,9 @@ export default function BookDetail() {
         <>
           <div
             className="d-flex align-items-end gap-2 flex-wrap border-bottom border-1 pb-2"
-            style={{ "--bs-border-color": "#7cc8c6" }}
           >
             <h1 className="h2 mb-0">{book.title}</h1>
-            <span className="h5 mb-0 me-auto">{book.author}</span>
+            <span className="h6 mb-0 me-auto fw-normal text-muted">{book.author}</span>
 
             {isOwner(book.user) && (
               <>
@@ -324,7 +323,7 @@ export default function BookDetail() {
                   onClick={openDeleteDialog}
                   aria-label="도서 삭제"
                 >
-                  🗑️ 삭제
+                  삭제
                 </button>
 
                 <button
@@ -332,13 +331,13 @@ export default function BookDetail() {
                   className="btn btn-outline-primary btn-sm"
                   onClick={handleEdit}
                 >
-                  ✏️ 수정
+                  수정
                 </button>
               </>
             )}
           </div>
 
-          <div className="card card-outline shadow-sm mt-4">
+          <div className="card card-outline mt-4">
             <div className="card-body p-4">
               <div className="row g-4">
                 <div className="col-12 col-md-4 text-center">
@@ -367,7 +366,7 @@ export default function BookDetail() {
                       aria-expanded={showCoverGenerator}
                       onClick={() => setShowCoverGenerator((prev) => !prev)}
                     >
-                      ✨ AI 표지 생성 {showCoverGenerator ? "▴" : "▾"}
+                      AI 표지 생성 {showCoverGenerator ? "▴" : "▾"}
                     </button>
                   </div>
                 </div>
@@ -417,7 +416,7 @@ export default function BookDetail() {
             style={{
               width: 340,
               maxWidth: "calc(100vw - 32px)",
-              border: "1px solid #7cc8c6",
+              border: "1px solid #e9e9e7",
             }}
             onCancel={(event) => {
               if (deleting) event.preventDefault();
@@ -429,7 +428,7 @@ export default function BookDetail() {
           >
             <p id="delete-title" className="mb-3">
               {deleteDone
-                ? "도서 삭제 완료 🗑️"
+                ? "도서 삭제 완료"
                 : `‘${book.title}’ 도서를 삭제할까요?`}
             </p>
 

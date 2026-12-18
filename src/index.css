@@ -1,85 +1,197 @@
-/* 기본 스타일은 Bootstrap이 담당합니다. 프로젝트 공통 커스텀 스타일만 여기에 추가하세요. */
-
 /*
-  색상 팔레트
-  - navbar: #B8DCDC (연한 민트)  → 184, 220, 220
-  - 본문 배경: #F1FBFB (아주 연한 민트) → .app-bg
-  - 포인트: #31ADAA (틸)        → 49, 173, 170
-  색을 바꾸려면 아래 값과 버튼 블록의 값을 함께 수정하세요.
+  Notion 스타일 테마
+  - 배경: 흰색 / 텍스트: #37352f (따뜻한 진회색)
+  - 테두리: #e9e9e7 (1px 얇은 선) / 호버 배경: #f7f6f3
+  - 포인트: #2383e2 (Notion 블루) — 주요 버튼, 포커스에만 사용
+  - 그림자·이모지·진한 색 배경 없이 "선 + 여백 + 타이포"로만 구성
+  색을 바꾸고 싶으면 아래 :root 의 변수만 고치세요.
 */
 :root {
-  /* 모든 페이지의 글꼴 고정 */
-  --bs-body-font-family: "NanumBarunGothic", sans-serif;
+  --notion-text: #37352f;
+  --notion-text-muted: rgba(55, 53, 47, 0.65);
+  --notion-text-faint: rgba(55, 53, 47, 0.45);
+  --notion-border: #e9e9e7;
+  --notion-hover: #f7f6f3;
+  --notion-active: rgba(55, 53, 47, 0.08);
+  --notion-blue: #2383e2;
+  --notion-blue-hover: #0077d4;
+  --notion-red: #e03e3e;
 
-  /* navbar 배경: Layout의 bg-body-tertiary가 이 값을 씁니다 */
-  --bs-tertiary-bg: #b8dcdc;
-  --bs-tertiary-bg-rgb: 184, 220, 220;
+  --bs-body-font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "NanumBarunGothic",
+    "Malgun Gothic", sans-serif;
+  --bs-body-color: #37352f;
+  --bs-body-color-rgb: 55, 53, 47;
+  --bs-body-bg: #fff;
+  --bs-secondary-color: rgba(55, 53, 47, 0.65);
+  --bs-border-color: #e9e9e7;
+  --bs-border-radius: 6px;
+  --bs-border-radius-sm: 4px;
+  --bs-border-radius-lg: 8px;
+  --bs-tertiary-bg: #f7f6f3;
+  --bs-tertiary-bg-rgb: 247, 246, 243;
+  --bs-light-rgb: 247, 246, 243;
 
-  /* 포인트 색: navbar(bg-primary) 등에 쓰입니다 */
-  --bs-primary: #31adaa;
-  --bs-primary-rgb: 49, 173, 170;
-
-  /* 링크는 흰 배경에서 잘 읽히도록 포인트 색보다 한 단계 진하게 */
-  --bs-link-color: #238583;
-  --bs-link-color-rgb: 35, 133, 131;
-  --bs-link-hover-color: #1a6664;
-  --bs-link-hover-color-rgb: 26, 102, 100;
+  --bs-primary: #2383e2;
+  --bs-primary-rgb: 35, 131, 226;
+  --bs-link-color: #37352f;
+  --bs-link-color-rgb: 55, 53, 47;
+  --bs-link-hover-color: #37352f;
+  --bs-link-hover-color-rgb: 55, 53, 47;
 }
 
-/* 부트스트랩 버튼은 --bs-primary를 직접 쓰지 않아서 따로 덮어씁니다 */
-.btn-primary {
-  --bs-btn-bg: #31adaa;
-  --bs-btn-border-color: #31adaa;
-  --bs-btn-hover-bg: #299693;
-  --bs-btn-hover-border-color: #238583;
-  --bs-btn-active-bg: #238583;
-  --bs-btn-active-border-color: #1f7573;
-  --bs-btn-disabled-bg: #31adaa;
-  --bs-btn-disabled-border-color: #31adaa;
-  --bs-btn-focus-shadow-rgb: 49, 173, 170;
+html {
+  -webkit-font-smoothing: antialiased;
 }
 
-.btn-outline-primary {
-  --bs-btn-color: #238583;
-  --bs-btn-border-color: #31adaa;
-  --bs-btn-hover-bg: #31adaa;
-  --bs-btn-hover-border-color: #31adaa;
-  --bs-btn-active-bg: #31adaa;
-  --bs-btn-active-border-color: #31adaa;
-  --bs-btn-disabled-color: #31adaa;
-  --bs-btn-disabled-border-color: #31adaa;
-  --bs-btn-focus-shadow-rgb: 49, 173, 170;
+body {
+  color: var(--notion-text);
+  background: #fff;
+  line-height: 1.6;
 }
 
-/* 보조 버튼(취소 등)은 민트와 어울리는 차분한 청회색 */
-.btn-outline-secondary {
-  --bs-btn-color: #5f7f80;
-  --bs-btn-border-color: #5f7f80;
-  --bs-btn-hover-bg: #5f7f80;
-  --bs-btn-hover-border-color: #5f7f80;
-  --bs-btn-active-bg: #4d6869;
-  --bs-btn-active-border-color: #4d6869;
-  --bs-btn-disabled-color: #5f7f80;
-  --bs-btn-disabled-border-color: #5f7f80;
-  --bs-btn-focus-shadow-rgb: 95, 127, 128;
+/* ---------- 본문 폭 / 제목 ---------- */
+/* Notion 페이지처럼 좁고 가운데 정렬된 본문 */
+.container {
+  max-width: 1040px;
 }
 
-/* 입력창을 클릭했을 때의 하이라이트(기본 파란색)를 포인트 색으로 */
-.form-control:focus,
-.form-select:focus {
-  border-color: #c7e1e1;
-  box-shadow: 0 0 0 0.25rem rgba(49, 173, 170, 0.25);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--notion-text);
 }
 
-/* 내비게이션 바 아래 본문 영역의 배경(채도 낮은 회색톤). Layout에서 사용 */
+/* 본문 배경: 흰색 (예전 .app-bg 민트 배경 제거) */
 .app-bg {
-  background-color: #f0f5f5;
+  background-color: #fff;
 }
 
-/* 흰 카드의 테두리: 1px, navbar 선·제목 밑줄과 같은 색 */
+hr {
+  color: var(--notion-border);
+  opacity: 1;
+}
+
+.text-muted,
+.text-body-secondary {
+  color: var(--notion-text-muted) !important;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* ---------- 상단 내비게이션 ---------- */
+.navbar.bg-body-tertiary {
+  background-color: #fff !important;
+  border-bottom: 1px solid var(--notion-border) !important;
+  box-shadow: none !important;
+}
+.navbar-brand {
+  font-size: 1rem;
+  font-weight: 600 !important;
+  color: var(--notion-text) !important;
+}
+.navbar .navbar-nav .nav-link,
+.navbar .navbar-text {
+  color: var(--notion-text-muted);
+  font-size: 0.9rem;
+}
+.navbar .navbar-nav .nav-pill {
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  border-radius: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.navbar .navbar-nav .nav-pill:hover {
+  color: var(--notion-text);
+  background-color: var(--notion-active);
+}
+.navbar .navbar-nav .nav-pill.active {
+  color: var(--notion-text);
+  font-weight: 600;
+  background-color: var(--notion-active);
+}
+.navbar .navbar-nav .nav-pill.active:hover {
+  background-color: rgba(55, 53, 47, 0.12);
+}
+/* 로그아웃 버튼(btn-link)도 다른 메뉴와 같은 모양 */
+.navbar .navbar-nav .btn.nav-pill {
+  text-decoration: none;
+  vertical-align: baseline;
+}
+
+/* ---------- 카드 ---------- */
 .card-outline {
   --bs-card-border-width: 1px;
-  --bs-card-border-color: #80bdbb;
+  --bs-card-border-color: var(--notion-border);
+  --bs-card-border-radius: 8px;
+  --bs-card-inner-border-radius: 7px;
+  --bs-card-cap-bg: transparent;
+  --bs-card-bg: #fff;
+  box-shadow: none;
+}
+/* 도서 목록 카드: 마우스를 올리면 Notion 갤러리처럼 살짝 반응 */
+.card-outline:has(.stretched-link) {
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+.card-outline:has(.stretched-link):hover {
+  background-color: var(--notion-hover);
+  box-shadow: rgba(15, 15, 15, 0.08) 0 2px 8px;
+}
+.card-outline .card-img-top {
+  border-bottom: 1px solid var(--notion-border);
+}
+.card-outline .card-title a {
+  color: var(--notion-text);
+  font-weight: 600;
+}
+.card-outline .card-footer {
+  border-top: 1px solid var(--notion-border);
+  background: transparent;
+}
+
+/* ---------- 폼 ---------- */
+.form-label {
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--notion-text-muted);
+}
+.form-control,
+.form-select {
+  color: var(--notion-text);
+  background-color: #fbfbfa;
+  border-color: var(--notion-border);
+  border-radius: 6px;
+}
+.form-control::placeholder {
+  color: var(--notion-text-faint);
+}
+.form-control:focus,
+.form-select:focus {
+  background-color: #fff;
+  border-color: var(--notion-blue);
+  box-shadow: 0 0 0 3px rgba(35, 131, 226, 0.15);
+}
+.form-check-input:checked {
+  background-color: var(--notion-blue);
+  border-color: var(--notion-blue);
+}
+.form-text {
+  color: var(--notion-text-faint);
 }
 
 /* 검색창(input-group): 돋보기 칸까지 한 덩어리로 하이라이트 */
@@ -87,48 +199,118 @@
   border-radius: var(--bs-border-radius);
 }
 .input-group > .input-group-text {
-  background-color: #fff;
+  background-color: #fbfbfa;
+  border-color: var(--notion-border);
+  color: var(--notion-text-faint);
 }
 .input-group > .form-control:focus {
   box-shadow: none;
 }
 .input-group:focus-within {
-  box-shadow: 0 0 0 0.25rem rgba(49, 173, 170, 0.25);
+  box-shadow: 0 0 0 3px rgba(35, 131, 226, 0.15);
 }
 .input-group:focus-within > .form-control,
 .input-group:focus-within > .input-group-text,
 .input-group:focus-within > .btn {
-  border-color: #31adaa;
+  border-color: var(--notion-blue);
+  background-color: #fff;
 }
 
-/* 검색창의 "지우기" 버튼: 평소에는 입력창과 같은 흰 배경·테두리 */
-.input-group > .btn-outline-secondary {
-  --bs-btn-color: #238583;
+/* ---------- 버튼 ---------- */
+.btn {
+  --bs-btn-border-radius: 6px;
+  --bs-btn-font-weight: 500;
+  --bs-btn-focus-shadow-rgb: 35, 131, 226;
+  box-shadow: none !important;
+}
+.btn:focus-visible {
+  outline: 2px solid rgba(35, 131, 226, 0.5);
+  outline-offset: 2px;
+}
+
+/* 주요 버튼: Notion 블루 */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #2383e2;
+  --bs-btn-border-color: #2383e2;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #0077d4;
+  --bs-btn-hover-border-color: #0077d4;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #0069bd;
+  --bs-btn-active-border-color: #0069bd;
+  --bs-btn-disabled-bg: #2383e2;
+  --bs-btn-disabled-border-color: #2383e2;
+}
+
+/* 보조 버튼들: 흰 배경 + 얇은 테두리 + 호버 시 연회색 */
+.btn-outline-primary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--notion-text);
   --bs-btn-bg: #fff;
-  --bs-btn-border-color: var(--bs-border-color);
-  --bs-btn-hover-color: #1a6664;
-  --bs-btn-hover-bg: #f1f4f4;
-  --bs-btn-hover-border-color: var(--bs-border-color);
-  --bs-btn-active-color: #1a6664;
-  --bs-btn-active-bg: #e6ebeb;
-  --bs-btn-active-border-color: var(--bs-border-color);
+  --bs-btn-border-color: var(--notion-border);
+  --bs-btn-hover-color: var(--notion-text);
+  --bs-btn-hover-bg: var(--notion-hover);
+  --bs-btn-hover-border-color: #d9d9d6;
+  --bs-btn-active-color: var(--notion-text);
+  --bs-btn-active-bg: var(--notion-active);
+  --bs-btn-active-border-color: #d9d9d6;
+  --bs-btn-disabled-color: var(--notion-text-faint);
+  --bs-btn-disabled-border-color: var(--notion-border);
 }
 
-/* navbar 메뉴: 현재 페이지 표시를 모양 변화 없이 색만 부드럽게 바꿉니다 */
-.navbar .navbar-nav .nav-pill {
-  padding: 0.375rem 0.75rem;
-  border: 1px solid transparent;
-  border-radius: var(--bs-border-radius);
-  transition: background-color 0.2s ease, color 0.2s ease,
-    border-color 0.2s ease;
+/* 삭제/싫어요 계열: 평소엔 빨간 글씨만, 호버 시 연한 빨강 배경 */
+.btn-outline-danger {
+  --bs-btn-color: var(--notion-red);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: var(--notion-border);
+  --bs-btn-hover-color: var(--notion-red);
+  --bs-btn-hover-bg: #fdebec;
+  --bs-btn-hover-border-color: #f5c4c4;
+  --bs-btn-active-color: var(--notion-red);
+  --bs-btn-active-bg: #fbdcdc;
+  --bs-btn-active-border-color: #f5c4c4;
+  --bs-btn-disabled-color: rgba(224, 62, 62, 0.5);
+  --bs-btn-disabled-border-color: var(--notion-border);
 }
-.navbar .navbar-nav .nav-pill.active {
-  color: #fff;
-  background-color: #31adaa;
-  border-color: #31adaa;
+.btn-danger {
+  --bs-btn-bg: #e03e3e;
+  --bs-btn-border-color: #e03e3e;
+  --bs-btn-hover-bg: #c93434;
+  --bs-btn-hover-border-color: #c93434;
+  --bs-btn-active-bg: #b52d2d;
+  --bs-btn-active-border-color: #b52d2d;
 }
-.navbar .navbar-nav .nav-pill.active:hover {
-  color: #fff;
-  background-color: #299693;
-  border-color: #299693;
+
+/* 검색창의 "지우기" 버튼 */
+.input-group > .btn-outline-secondary {
+  --bs-btn-color: var(--notion-text-muted);
+}
+
+/* ---------- 알림 / 팝업 / 목록 ---------- */
+.alert {
+  border: 0;
+  border-radius: 6px;
+}
+.alert-danger {
+  --bs-alert-color: #5d1715;
+  --bs-alert-bg: #fdebec;
+}
+
+dialog {
+  color: var(--notion-text);
+  border: 1px solid var(--notion-border) !important;
+  border-radius: 10px !important;
+  box-shadow: rgba(15, 15, 15, 0.1) 0 0 0 1px, rgba(15, 15, 15, 0.2) 0 8px 24px !important;
+}
+dialog::backdrop {
+  background: rgba(15, 15, 15, 0.5);
+}
+
+.list-group {
+  --bs-list-group-border-color: var(--notion-border);
+}
+
+.spinner-border {
+  color: var(--notion-text-faint);
 }

@@ -91,7 +91,7 @@ export default function BookForm() {
 
     const { title, author, content } = form;
     if (!title.trim() || !author.trim() || !content.trim()) {
-      showNotice("⚠️ 제목, 저자, 내용을 모두 입력해 주세요.");
+      showNotice("제목, 저자, 내용을 모두 입력해 주세요.");
       return;
     }
 
@@ -121,9 +121,9 @@ export default function BookForm() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       // 팝업의 '확인'을 누르거나 닫으면 목록으로 이동 (dialog의 onClose 참고)
-      showNotice(`✅ 도서 ${action}이 완료되었습니다.`, true);
+      showNotice(`도서 ${action}이 완료되었습니다.`, true);
     } catch (err) {
-      showNotice(`⚠️ 도서 ${action}에 실패했습니다.\n${err.message}`);
+      showNotice(`도서 ${action}에 실패했습니다.\n${err.message}`);
     } finally {
       setSaving(false);
     }
@@ -134,9 +134,9 @@ export default function BookForm() {
 
   return (
     <div className="col-md-8 col-lg-6 mx-auto">
-      <div className="card card-outline shadow-sm">        
+      <div className="card card-outline">        
         <div className="card-body p-4">
-          <h1 className="h3 mb-4">{isEdit ? "✏️ 도서 수정" : "📝 신규 도서 등록"}</h1>
+          <h1 className="h3 mb-4">{isEdit ? "도서 수정" : "신규 도서 등록"}</h1>
           <p className="mb-4">{isEdit ? "수정할 도서 정보를 입력하세요" : "시스템에 등록하실 도서의 정보를 입력하세요"}</p>
           <hr />
           <form onSubmit={handleSaveBook}>
@@ -182,14 +182,14 @@ export default function BookForm() {
                 className="btn btn-outline-secondary"
                 onClick={() => navigate('/books')}
               >
-                ❌ 취소
+                취소
               </button>
               <button
                 type="submit"
                 className="btn btn-primary"
                 disabled={saving}
               >
-                {isEdit ? "✏️ 수정" : "📝 등록"}
+                {isEdit ? "수정" : "등록"}
               </button>
             </div>
           </form>
@@ -203,7 +203,7 @@ export default function BookForm() {
         style={{
           width: 340,
           maxWidth: "calc(100vw - 32px)",
-          border: "1px solid #7cc8c6",
+          border: "1px solid #e9e9e7",
         }}
         onClose={() => {
           if (notice.done) navigate('/books');

@@ -144,7 +144,7 @@ export default function BookComments({ bookId }) {
   }
 
   return (
-    <section className="card card-outline shadow-sm mt-4" aria-labelledby="comments-title">
+    <section className="card card-outline mt-4" aria-labelledby="comments-title">
       <div className="card-body p-4">
         <h2 id="comments-title" className="h5 mb-3">댓글</h2>
 

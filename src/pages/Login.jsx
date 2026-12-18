@@ -35,7 +35,7 @@ export default function Login() {
 		event.preventDefault();
 
 		if(!email.trim() || !password.trim()) {
-			showNotice("⚠️ 아이디, 비밀번호를 모두 입력해 주세요.");
+			showNotice("아이디, 비밀번호를 모두 입력해 주세요.");
 			return;
 		}
 
@@ -61,9 +61,9 @@ export default function Login() {
 			}
 
 			setAccessToken(data.accessToken, data.nickname);
-			showNotice("✅ 로그인에 성공했습니다.", true);
+			showNotice("로그인에 성공했습니다.", true);
 		} catch (err) {
-			showNotice("⚠️ 로그인에 실패했습니다.\n" + err.message);
+			showNotice("로그인에 실패했습니다.\n" + err.message);
 		} finally {
 			setSubmitting(false);
 		}
@@ -71,9 +71,9 @@ export default function Login() {
 
 	return (
 		<div className="col-md-8 col-lg-5 mx-auto">
-			<div className="card card-outline shadow-sm">
+			<div className="card card-outline">
 				<div className="card-body p-4">
-					<h1 className="h3 mb-4">🔐 로그인</h1>
+					<h1 className="h3 mb-4">로그인</h1>
 					<p className="mb-4">이메일과 비밀번호를 입력하세요</p>
 					<hr />
 					<form onSubmit={handleLogin}>
@@ -107,10 +107,10 @@ export default function Login() {
 								className="btn btn-outline-secondary"
 								onClick={() => navigate("/auth/signup")}
 							>
-								📝 회원가입
+								회원가입
 							</button>
 							<button type="submit" className="btn btn-primary" disabled={submitting}>
-								{submitting ? "로그인 중…" : "🔑 로그인"}
+								{submitting ? "로그인 중…" : "로그인"}
 							</button>
 						</div>
 					</form>
@@ -124,7 +124,7 @@ export default function Login() {
 				style={{
 					width: 340,
 					maxWidth: "calc(100vw - 32px)",
-					border: "1px solid #7cc8c6",
+					border: "1px solid #e9e9e7",
 				}}
 				onClose={() => {
 					if (notice.done) navigate(returnTo, { replace: true });

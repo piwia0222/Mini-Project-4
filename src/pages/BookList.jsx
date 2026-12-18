@@ -70,18 +70,23 @@ export default function BookList() {
   return (
     <section>
       <div className="d-flex justify-content-between align-items-center mb-3">
-        <h1 className="h3 mb-0">📚 도서 목록</h1>
+        <h1 className="h3 mb-0">도서 목록</h1>
         <Link to="/books/new" className="btn btn-primary">
-          📝 도서 등록
+          도서 등록
         </Link>
       </div>
 
-      <div className="card card-outline shadow-sm mb-4">
+      <div className="card card-outline mb-4">
         <div className="card-body">
           {/* 검색창 */}
           <div className="mb-2">
             <div className="input-group">
-              <span className="input-group-text">🔍</span>
+              <span className="input-group-text" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                  <circle cx="7" cy="7" r="4.5" />
+                  <path d="M10.5 10.5L14 14" />
+                </svg>
+              </span>
               <input
                 type="text"
                 className="form-control"
@@ -118,7 +123,7 @@ export default function BookList() {
         <div className="row g-3">
           {filteredBooks.map((book) => (
             <div className="col-6 col-sm-4 col-md-3 col-lg-2" key={book.id}>
-              <div className="card card-outline h-100 shadow-sm">
+              <div className="card card-outline h-100">
                 {book.coverImageUrl ? (
                   <img
                     src={book.coverImageUrl}
